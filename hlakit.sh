@@ -925,7 +925,9 @@ log_info "Organizing results ..."
 mkdir -p $resultdir/coverage $resultdir/bamfiles/SNP $resultdir/bamfiles/DNP $resultdir/somatic_mutations/SNP $resultdir/somatic_mutations/DNP $resultdir/totrash
 mv $resultdir/*coverage.txt $resultdir/coverage/.
 mv $resultdir/allelelist_updated.txt $resultdir/zygosity.txt $resultdir/bamfiles/.
-mv $resultdir/*_subsetted.${reference}.bam* $resultdir/bamfiles/.
+if [[ "$subsettedbam" == "no" ]]; then
+    mv $resultdir/*_subsetted.${reference}.bam* $resultdir/bamfiles/.
+fi
 mv $resultdir/hla_*SNP.bam* $resultdir/hla_*SNP.MAPQcorrected.bam* $resultdir/bamfiles/SNP/.
 mv $resultdir/hla_*DNP.bam* $resultdir/hla_*DNP.MAPQcorrected.bam* $resultdir/bamfiles/DNP/.
 mv $resultdir/hla_somatic_mutations*.txt $resultdir/somatic_mutations/.
