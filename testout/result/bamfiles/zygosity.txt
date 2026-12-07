@@ -1,0 +1,3 @@
+hla_a	Heterozygous
+hla_b	Heterozygous
+hla_c	Heterozygous
