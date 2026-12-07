@@ -45,9 +45,9 @@ check_file(tumor_mpileupout_mapqnonzero_file)
 cat("Input files check complete.\n")
 
 # read files
-normal_mpileupout <- read.delim(normal_mpileupout_file, header = F, sep = '\t', quote = "", stringsAsFactors = F)
-tumor_mpileupout_mapq0 <- read.delim(tumor_mpileupout_mapq0_file, header = F, sep = '\t', quote = "", stringsAsFactors = F)
-tumor_mpileupout_mapqnonzero <- read.delim(tumor_mpileupout_mapqnonzero_file, header = F, sep = '\t', quote = "", stringsAsFactors = F)
+normal_mpileupout <- read.delim(normal_mpileupout_file, header = F, sep = '\t', quote = "", stringsAsFactors = F, colClasses = c(V3 = "character", V5 = "character", V6 = "character"))
+tumor_mpileupout_mapq0 <- read.delim(tumor_mpileupout_mapq0_file, header = F, sep = '\t', quote = "", stringsAsFactors = F, colClasses = c(V3 = "character", V5 = "character", V6 = "character"))
+tumor_mpileupout_mapqnonzero <- read.delim(tumor_mpileupout_mapqnonzero_file, header = F, sep = '\t', quote = "", stringsAsFactors = F, colClasses = c(V3 = "character", V5 = "character", V6 = "character"))
 
 
 if (nrow(normal_mpileupout) == 0) stop("ERROR: Normal mpileup output file has no data rows.")

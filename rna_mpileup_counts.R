@@ -51,8 +51,8 @@ resultdir <- dirname(somatic_mutations)
 
 # read files
 somatic_mutations <- read.delim(somatic_mutations, header = T, sep = '\t', quote = "", stringsAsFactors = F, colClasses = "character")
-rna_tumor_mpileupout_mapq0 <- read.delim(rna_tumor_mpileupout_mapq0, header = F, sep = '\t', quote = "", stringsAsFactors = F)
-rna_tumor_mpileupout_mapqnonzero <- read.delim(rna_tumor_mpileupout_mapqnonzero, header = F, sep = '\t', quote = "", stringsAsFactors = F)
+rna_tumor_mpileupout_mapq0 <- read.delim(rna_tumor_mpileupout_mapq0, header = F, sep = '\t', quote = "", stringsAsFactors = F, colClasses = c(V3 = "character", V5 = "character", V6 = "character"))
+rna_tumor_mpileupout_mapqnonzero <- read.delim(rna_tumor_mpileupout_mapqnonzero, header = F, sep = '\t', quote = "", stringsAsFactors = F, colClasses = c(V3 = "character", V5 = "character", V6 = "character"))
 
 if (nrow(somatic_mutations) == 0) stop("ERROR: Somatic mutations file has no data rows.")
 
