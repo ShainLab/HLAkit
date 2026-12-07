@@ -26,6 +26,8 @@ Optional arguements:
     -@, --threads <int>           Number of threads to use. Use either 4 or 8 (default: 8)
     -s, --shortread <string>      yes/no. Enable short read filter (default: yes)
     -b, --subsettedbam <string>   yes/no. Yes if the input bam files are already subsetted for HLA region  (default: no)
+    --rnabam <bam>                Tumor RNA-seq BAM (genome-aligned). Adds RNA_tumor_Ref, RNA_tumor_Mut and RNA_tumor_MAF to the mutation lists
+    --rnareference <string>       Genome build of the RNA-seq BAM, hg19 or hg38 (default: same as --reference)
     -h, --help                    Show this help message
 
 
@@ -50,6 +52,8 @@ hlakit=""
 format=""
 shortread=yes
 subsettedbam=no
+rnabam=""
+rnareference=""
 threads=8
 XMX=10
 
@@ -116,6 +120,14 @@ while [[ $# -gt 0 ]]; do
             subsettedbam="$2"
             shift 2
             ;;
+        --rnabam)
+            rnabam="$2"
+            shift 2
+            ;;
+        --rnareference)
+            rnareference="$2"
+            shift 2
+            ;;
         -h|--help)
             usage
             ;;
@@ -148,6 +160,28 @@ fi
 if [ "$subsettedbam" != "yes" ] && [ "$subsettedbam" != "no" ]; then
     echo "Error: --subsettedbam must be 'yes' or 'no' (got: '$subsettedbam')."
     exit 1
+fi
+
+# Validate RNA-seq arguments
+if [ -n "$rnabam" ]; then
+    rnareference=${rnareference:-$reference}
+    if [ "$rnareference" != "hg19" ] && [ "$rnareference" != "hg38" ]; then
+        echo "Error: --rnareference must be 'hg19' or 'hg38' (got: '$rnareference')."
+        exit 1
+    fi
+    if [ ! -s "$rnabam" ]; then
+        echo "Error: RNA-seq BAM not found or empty: $rnabam"
+        exit 1
+    fi
+    rnabam=$(cd "$(dirname "$rnabam")" && pwd)/$(basename "$rnabam")
+    if ! command -v STAR &>/dev/null; then
+        echo "Error: STAR is required for --rnabam but was not found in PATH."
+        exit 1
+    fi
+    if [ ! -s "$hlakit/hlakit_rnaseq.sh" ]; then
+        echo "Error: $hlakit/hlakit_rnaseq.sh not found."
+        exit 1
+    fi
 fi
 
 # Validate threads and XMX are numeric
@@ -957,3 +991,13 @@ if [[ "$loh" == "yes" ]]; then
     fi
 fi
 
+if [ -n "$rnabam" ]; then
+    log_info "####################################################"
+    log_info "############## RNA-seq validation ##################"
+    log_info "####################################################"
+    if bash "$hlakit"/hlakit_rnaseq.sh --rnabam "$rnabam" --resultdir "$resultdir" --hlakit "$hlakit" --reference "$rnareference" --threads "$threads"; then
+        log_info "RNA-seq validation done: $resultdir/rnaseq"
+    else
+        log_error "RNA-seq validation failed; mutation lists are left without RNA columns"
+    fi
+fi
