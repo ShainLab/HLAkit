@@ -65,7 +65,7 @@ check_file(bed)
 
 # read files
 outfile <- sub(".txt", ".annotated.txt", mml)
-mml <- read.delim(mml, header = T, sep = '\t', quote = "", stringsAsFactors = F, colClasses = c(REF = "character", ALT = "character"))
+mml <- read.delim(mml, header = T, sep = '\t', quote = "", stringsAsFactors = F, colClasses = c(REF = "character", ALT = "character", UV = "character"))
 mml$REF <- gsub("TRUE", "T", mml$REF)
 mml$ALT <- gsub("TRUE", "T", mml$ALT)
 gtf <- read.delim(gtf, header = F, sep = '\t', quote = "", stringsAsFactors = F)

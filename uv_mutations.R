@@ -78,7 +78,7 @@ message(paste0("NOTE: UV candidate counts — C>T: ", length(index_c_t),
                ", G>A: ", length(index_g_a),
                ", CC>TT/GG>AA: ", length(index_cc_tt_gg_aa)))
 
-mml$UV <- NA
+mml$UV <- ""
 if(length(index_c_t) > 0){
   for(i in 1:length(index_c_t)){
     if( (missing_base[index_c_t[i],1] == "C") || (missing_base[index_c_t[i],1] == "T")) mml[index_c_t[i],'UV'] <- "UV"
