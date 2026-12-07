@@ -18,7 +18,8 @@ To install samtools, follow the instructions here: https://www.htslib.org/downlo
 2. gatk4 (REQUIRED):
 To install GATK4, follow the instructions here: https://github.com/broadinstitute/gatk
 4. novoalign (REQUIRED):
-Download the novoalign binary from here: https://www.novocraft.com/support/download
+novoalign is licensed software and is not distributed with HLAkit. Download the Novocraft package from here: https://www.novocraft.com/support/download
+and copy the `novoalign` binary into the HLAkit `binaries` folder as `binaries/novoalign`. The same package contains `novoindex`, which is needed to index hla.fasta (see Installation).
 6. R4.4+ (REQUIRED)
 7. GNU parallel (OPTIONAL):
 To install GNU parallel, follow the instructions here: https://www.gnu.org/software/parallel
@@ -44,14 +45,14 @@ git clone https://github.com/ShainLab/HLAkit
 Make all the scripts executable:
 ```
 cd HLAkit
-chmod +x hlakit *sh *R binaries/*
+chmod +x *.sh *.R binaries/*
 ```
 Uncompress the hla fasta file:
 ```
 hlakit=$PWD
 tar -xzvf $hlakit/resources/hla.fasta.tar.gz -C $hlakit/resources
 ```
-To create fasta index for novoalign, download and install novoindex from here: https://www.novocraft.com/support/download
+Create the novoalign index of hla.fasta with `novoindex` (from the Novocraft package, see Requirements):
 ```
 novoindex $hlakit/resources/hla.nix $hlakit/resources/hla.fasta
 ```
