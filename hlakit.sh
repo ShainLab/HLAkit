@@ -931,8 +931,19 @@ else
         status = (gene in zygosity) ? zygosity[gene] : "NA"
         zcMAF = (status == "Homozygous") ? $16 * 2 : $16
 
-        if (status == "Homozygous" && zcMAF < 0.4 * purity)
-            $24 = ($24 == "") ? "artifact_low_tumor_zcMAF" : $24 ",artifact_low_tumor_zcMAF"
+        if (status == "Homozygous") {
+            if (zcMAF < 0.4 * purity) {
+                $24 = ($24 == "") ? "artifact_low_tumor_zcMAF" : $24 ",artifact_low_tumor_zcMAF"
+            } else {
+                # zcMAF passes, so the uncorrected artifact_low_tumorMAF flag does not apply
+                n = split($24, flags, ",")
+                kept = ""
+                for (i = 1; i <= n; i++)
+                    if (flags[i] != "artifact_low_tumorMAF")
+                        kept = (kept == "") ? flags[i] : kept "," flags[i]
+                $24 = kept
+            }
+        }
 
         print $0 "\t" status "\t" purity "\t" zcMAF
     }' "$resultdir/zygosity.txt" $resultdir/somatic_mutations.mpileup_counts.UV.features.annotated.dedup.txt > $resultdir/somatic_mutations.mpileup_counts.UV.features.annotated.dedup.zc.txt
